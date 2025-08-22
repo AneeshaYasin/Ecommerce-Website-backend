@@ -1,0 +1,7 @@
+
+
+
+
+
+
+This is fs promises used when we have callback hell with simple fs
