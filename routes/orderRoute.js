@@ -4,10 +4,10 @@ import { AuthenticateUser, authorizeRole } from '../middleware/middleware.js'
 
 
 const orderRouter = express.Router()
-orderRouter.post("/order", AuthenticateUser, authorizeRole("User"), CreateOrder)
-orderRouter.get("/allorders", AuthenticateUser, authorizeRole("User"), GetAllOrders)
-orderRouter.get("/order/:orderId", AuthenticateUser, authorizeRole("User"), GetOrderById)
-orderRouter.put("/update/order/:orderId", AuthenticateUser, authorizeRole("User"), UpdateOrder)
-orderRouter.delete("/delete/order/:orderId", AuthenticateUser, authorizeRole("User"), DeleteOrder)
+orderRouter.post("/order", AuthenticateUser,  CreateOrder)
+orderRouter.get("/allorders", AuthenticateUser, authorizeRole("Admin"), GetAllOrders)
+orderRouter.get("/order/:orderId", AuthenticateUser, authorizeRole("Admin"), GetOrderById)
+orderRouter.put("/update/order/:orderId", AuthenticateUser, authorizeRole("Admin"), UpdateOrder)
+orderRouter.delete("/delete/order/:orderId", AuthenticateUser, authorizeRole("Admin"), DeleteOrder)
 
 export default orderRouter
