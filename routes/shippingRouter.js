@@ -4,9 +4,9 @@ import { AuthenticateUser, authorizeRole } from '../middleware/middleware.js'
 
 const shippingRouter = express.Router()
 shippingRouter.post("/shipping", AuthenticateUser, authorizeRole("User"), CreateShipping)
-shippingRouter.get("/allShippingAddress", AuthenticateUser, authorizeRole("Admin"), GetAllShippings)
-shippingRouter.get("/shipping/:shippingId", AuthenticateUser, authorizeRole("User", "Admin"), GetShippingById)
-shippingRouter.put("/update/shipping/:shippingId", AuthenticateUser, authorizeRole("User", "Admin"), UpdateShipping)
-shippingRouter.delete("/delete/shipping/:shippingId", AuthenticateUser, authorizeRole("User", "Admin"), DeleteShipAddress)
+shippingRouter.get("/allShippingAddress", AuthenticateUser,  GetAllShippings)
+shippingRouter.get("/shipping/:shippingId", AuthenticateUser, authorizeRole("User"), GetShippingById)
+shippingRouter.put("/update/shipping/:shippingId", AuthenticateUser, authorizeRole("User"), UpdateShipping)
+shippingRouter.delete("/delete/shipping/:shippingId", AuthenticateUser, authorizeRole("User"), DeleteShipAddress)
 
 export default shippingRouter
