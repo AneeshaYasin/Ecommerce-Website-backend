@@ -45,3 +45,25 @@ export async function ResetpasswordEmail(userEmail, token) {
     return transporter.sendMail(mailOptions);
 }
 
+export async function SendContactMessage({ UserName, Email, Message }) {
+    let transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+            user: "muskkaan24@gmail.com",
+            pass: process.env.PASS,
+        },
+    });
+
+    if (!process.env.HOST_MAIL) {
+        throw new Error("HOST_MAIL is not defined in .env");
+    }
+
+    let mailOptions = {
+        from: `"${UserName}" <${Email}>`, 
+        to: process.env.HOST_MAIL,       
+        subject: `New Contact Message from ${UserName}`,
+        text: `Name: ${UserName}\nEmail: ${Email}\nMessage: ${Message}`,
+    };
+
+    return transporter.sendMail(mailOptions);
+}

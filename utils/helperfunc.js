@@ -6,7 +6,7 @@ dotenv.config()
 // hash function
 export let hashPassword = async (password) => {
     try {
-        return await bcrypt.hashSync(password, 10);
+        return await bcrypt.hash(password, 10);  // async version
     } catch (error) {
         console.error("Error in hashPassword:", error);
         throw new Error("Hashing failed");

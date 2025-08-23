@@ -1,7 +1,7 @@
 import Usermodel from '../models/usermodel.js';
 import User from '../models/usermodel.js'
 import { accesstoken, comparePassword, hashPassword } from "../utils/helperfunc.js";
-import { ResetpasswordEmail, sendLoginSuccessEmail } from '../utils/mailOptions.js';
+import { ResetpasswordEmail, SendContactMessage, sendLoginSuccessEmail } from '../utils/mailOptions.js';
 import bcrypt from 'bcrypt'
 
 export const Signupuser = async (req, res) => {
@@ -22,7 +22,7 @@ export const Signupuser = async (req, res) => {
         }
         const newuser = new User({ UserName, Email, Password: hashedPassword, Address, Phone, Avatar: `/uploads/${req.file.filename}`, Role })
         await newuser.save();
-        res.status(201).json({ msg: "User signup successfully", newuser})
+        res.status(201).json({ msg: "User signup successfully", newuser })
     } catch (error) {
         console.log(error)
         res.status(500).json({ msg: "Internal server error" })
@@ -172,5 +172,20 @@ export const ChangePassword = async (req, res) => {
     } catch (error) {
         console.error("Error in changePassword:", error);
         res.status(500).json({ message: "Server error" });
+    }
+};
+
+
+export const sendContactMessage = async (req, res) => {
+    const { UserName, Email, Message } = req.body;
+
+    try {
+        // Call the separate mail function
+        await SendContactMessage({ UserName, Email, Message });
+
+        res.status(200).json({ message: 'Message sent successfully!' });
+    } catch (error) {
+        console.error("Error sending message: ", error);
+        res.status(500).json({ message: 'Failed to send message. Please try again later.', error: error.message });
     }
 };
